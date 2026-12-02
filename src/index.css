@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #1B4332;
+  --color-forest-dark: #143326;
+  --color-forest-light: #2D6A4F;
+
+  --color-sage: #E6F0DC;
+  --color-sage-strong: #D8E8C8;
+  --color-sage-soft: #F0F6EA;
+  --color-sage-border: #CFE0BC;
+
+  --color-cream: #F6F8F5;
+  --color-cream-outer: #E7ECE4;
+
+  --color-ink: #1C241E;
+  --color-ink-muted: #5B695F;
+  --color-ink-subtle: #7D8B80;
+
+  --color-line: #E2E8E0;
+
+  --color-danger-text: #B42318;
+  --color-danger-bg: #FEF3F2;
+  --color-danger-border: #FECDCA;
+
+  --color-warn-text: #B54708;
+  --color-warn-bg: #FFFAEB;
+  --color-warn-border: #FEDF89;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+}
+
+/* Reset e prevenção de rolagem horizontal e destaque azul no toque mobile */
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  background-color: #F6F8F5;
+  color: #1C241E;
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Previne zoom automático no iOS Safari ao focar campos de formulário */
+input, select, textarea {
+  font-size: 16px !important;
+}
+
+/* Esconde barra de rolagem horizontal mantendo swipe fluido */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Container principal e barras fixas — Mobile first (<= 520px: 100% tela cheia) */
+.app-shell {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: #F6F8F5;
+  position: relative;
+}
+
+.fixed-bar-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.fixed-bar-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.fixed-overlay-frame {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.safe-modal-bottom {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+.main-scroll-area {
+  padding-top: calc(74px + env(safe-area-inset-top));
+  padding-bottom: calc(92px + env(safe-area-inset-bottom));
+}
+
+.toast-position {
+  position: fixed;
+  bottom: calc(82px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 2rem);
+  max-width: 398px;
+}
+
+/* Desktop (> 520px): coluna centralizada de 430px com sombra sutil */
+@media (min-width: 521px) {
+  html, body {
+    background-color: #E7ECE4;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+    box-shadow: 0 20px 56px rgba(27, 67, 50, 0.12), 0 0 0 1px rgba(27, 67, 50, 0.08);
+  }
+
+  .fixed-bar-top,
+  .fixed-bar-bottom,
+  .fixed-overlay-frame {
+    width: 100%;
+    max-width: 430px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+}
+
+/* Animações sutis */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-view {
+  animation: fadeIn 0.18s ease-out;
+}
+
+@keyframes sheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-sheet {
+  animation: sheetUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
