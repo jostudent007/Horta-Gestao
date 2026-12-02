@@ -7,6 +7,7 @@ import { StatusBadge } from './components/ui/StatusBadge';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { HortaProvider, useHorta } from './context/HortaContext';
 import { LoginPage } from './pages/LoginPage';
+import { PeoplePage } from './pages/PeoplePage';
 import { SprintPlaceholderPage } from './pages/SprintPlaceholderPage';
 import { formatUserRoleLabel } from './utils/permissions';
 
@@ -235,16 +236,17 @@ function AppRoutes() {
             />
           }
         />
+        <Route path="/pessoas" element={<PeoplePage />} />
         <Route
-          path="/pessoas"
+          path="/pessoas/novo-visitante"
           element={
             <SprintPlaceholderPage
-              title="Pessoas"
-              subtitle="Acompanhe vínculos e a jornada de cada pessoa."
-              issueNumber={4}
-              desireCode="D02 / D04"
-              assignees={['@jostudent007', '@Klyyyf']}
-              summary="Listagem, busca, gerenciamento/acúmulo de papéis e revalidação semestral."
+              title="Novo visitante"
+              subtitle="Seu primeiro contato com a horta"
+              issueNumber={9}
+              desireCode="D09"
+              assignees={['@paulo-junior360', '@jostudent007']}
+              summary="Formulário/questionário padrão de entrada para novos visitantes com validação de campos obrigatórios e aviso sobre menores de idade."
             />
           }
         />
