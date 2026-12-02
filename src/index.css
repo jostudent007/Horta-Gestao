@@ -110,8 +110,9 @@ input, select, textarea {
 .toast-position {
   position: fixed;
   bottom: calc(82px + env(safe-area-inset-bottom));
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
   width: calc(100% - 2rem);
   max-width: 398px;
 }
@@ -134,9 +135,9 @@ input, select, textarea {
   .fixed-overlay-frame {
     width: 100%;
     max-width: 430px;
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
+    left: 0;
+    right: 0;
+    margin-inline: auto;
   }
 }
 

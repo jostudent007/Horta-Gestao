@@ -74,7 +74,7 @@ export function MenuDrawer({
         </button>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-4 py-5 space-y-2">
+      <div className="flex-1 overflow-y-auto px-4 pt-5 pb-8 space-y-2">
         <p className="text-[11px] font-bold uppercase tracking-wider text-ink-subtle px-2 mb-2">
           Navegação completa
         </p>
