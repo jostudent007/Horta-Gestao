@@ -6,9 +6,13 @@ import { AppShell } from './components/layout/AppShell';
 import { StatusBadge } from './components/ui/StatusBadge';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { HortaProvider, useHorta } from './context/HortaContext';
+import { CalendarPage } from './pages/CalendarPage';
+import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
+import { NewTaskPage } from './pages/NewTaskPage';
 import { PeoplePage } from './pages/PeoplePage';
 import { SprintPlaceholderPage } from './pages/SprintPlaceholderPage';
+import { VisitDetailsPage } from './pages/VisitDetailsPage';
 import { formatUserRoleLabel } from './utils/permissions';
 
 function ProtectedShell() {
@@ -199,43 +203,10 @@ function AppRoutes() {
       />
 
       <Route element={<ProtectedShell />}>
-        <Route
-          path="/"
-          element={
-            <div className="space-y-4 animate-view">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-forest">
-                  O semestre em um só lugar
-                </p>
-                <h1 className="font-display text-2xl font-extrabold text-ink mt-0.5">
-                  Visão geral
-                </h1>
-              </div>
-              <section className="bg-white border border-line rounded-[20px] p-5 space-y-2 shadow-2xs">
-                <p className="font-display font-bold text-sm text-forest">
-                  Login mockado e RBAC configurados (Issue #3)
-                </p>
-                <p className="text-xs text-ink-muted leading-relaxed">
-                  Abra o botão <strong>Menu</strong> no topo para trocar rapidamente entre os
-                  perfis da hierarquia ou testar a revalidação semestral.
-                </p>
-              </section>
-            </div>
-          }
-        />
-        <Route
-          path="/agenda"
-          element={
-            <SprintPlaceholderPage
-              title="Calendário"
-              subtitle="Novembro de 2026 · Semestre 2026.2"
-              issueNumber={5}
-              desireCode="D05 / D06 / D07"
-              assignees={['@RodrigoFaustin0', '@Klyyyf', '@jostudent007']}
-              summary="Calendário mensal/semestral, detalhes da visita, delegação e criação de tarefas."
-            />
-          }
-        />
+        <Route path="/" element={<HomePage />} />
+        <Route path="/agenda" element={<CalendarPage />} />
+        <Route path="/agenda/:eventId" element={<VisitDetailsPage />} />
+        <Route path="/agenda/:eventId/nova-tarefa" element={<NewTaskPage />} />
         <Route path="/pessoas" element={<PeoplePage />} />
         <Route
           path="/pessoas/novo-visitante"
