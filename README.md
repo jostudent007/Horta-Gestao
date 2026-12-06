@@ -2,6 +2,8 @@
 
 > Subprojeto desenvolvido pelo **Grupo 5** para a disciplina de **Planejamento e Gerenciamento de Projetos (UFRN)** — Semestre **2026.2**.
 
+🔗 **Aplicação publicada (mobile-first):** https://horta-gestao-kappa.vercel.app
+
 Aplicação web **mobile-first** voltada para centralizar a gestão de pessoas, papéis hierárquicos, calendário semestral, delegação de tarefas, registros de presença, diários pós-visita, canais segmentados de comunicação e questionário de entrada de visitantes da **Horta Comunitária da UFRN**.
 
 ---
@@ -92,9 +94,8 @@ npm run preview
 
 ## ☁️ Deploy na Vercel
 
-O repositório já inclui [vercel.json](./vercel.json) com rewrite SPA para React Router. Para publicar:
-1. Acesse [vercel.com/new](https://vercel.com/new) e importe `jostudent007/Horta-Gestao`.
-2. Mantenha o preset padrão **Vite** (`npm run build` → `dist`) e clique em **Deploy**.
+- **Produção:** https://horta-gestao-kappa.vercel.app
+- Deploy contínuo automático a cada atualização na branch `main` (com [vercel.json](./vercel.json) configurado para rotas SPA do React Router).
 
 ---
 
