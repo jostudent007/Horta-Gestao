@@ -14,7 +14,7 @@ const MENU_ITEMS = [
   { num: '03', label: 'Pessoas', path: '/pessoas' },
   { num: '04', label: 'Comunicação', path: '/comunicacao', badge: 'Sprint 2' },
   { num: '05', label: 'Presenças', path: '/presencas' },
-  { num: '06', label: 'Relatórios', path: '/relatorios', badge: 'Sprint 2' },
+  { num: '06', label: 'Relatórios', path: '/relatorios' },
 ] as const;
 
 export function MenuDrawer({
