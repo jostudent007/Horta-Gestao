@@ -12,7 +12,7 @@ const MENU_ITEMS = [
   { num: '01', label: 'Início', path: '/' },
   { num: '02', label: 'Calendário', path: '/agenda' },
   { num: '03', label: 'Pessoas', path: '/pessoas' },
-  { num: '04', label: 'Comunicação', path: '/comunicacao', badge: 'Sprint 2' },
+  { num: '04', label: 'Comunicação', path: '/comunicacao' },
   { num: '05', label: 'Presenças', path: '/presencas' },
   { num: '06', label: 'Relatórios', path: '/relatorios' },
 ] as const;
@@ -89,11 +89,6 @@ export function MenuDrawer({
             <div className="flex items-center gap-3">
               <span className="text-xs font-bold text-ink-subtle w-5">{item.num}</span>
               <span className="font-semibold text-sm text-ink">{item.label}</span>
-              {'badge' in item && item.badge && (
-                <span className="text-[10px] font-semibold bg-cream text-ink-subtle border border-line px-2 py-0.5 rounded-full">
-                  {item.badge}
-                </span>
-              )}
             </div>
             <span className="text-ink-muted text-sm">→</span>
           </button>
@@ -107,7 +102,7 @@ export function MenuDrawer({
         style={{ paddingBottom: 'max(0.875rem, env(safe-area-inset-bottom))' }}
       >
         <p className="text-[11px] font-medium text-ink-muted">
-          Horta Comunitária · UFRN · Sprint 1 (dados salvos localmente)
+          Horta Comunitária · UFRN · Semestre 2026.2 (dados salvos localmente)
         </p>
       </div>
     </div>

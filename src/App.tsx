@@ -8,6 +8,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { HortaProvider, useHorta } from './context/HortaContext';
 import { AttendancePage } from './pages/AttendancePage';
 import { CalendarPage } from './pages/CalendarPage';
+import { CommunicationPage } from './pages/CommunicationPage';
 import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
 import { NewReportPage } from './pages/NewReportPage';
@@ -225,19 +226,7 @@ function AppRoutes() {
             />
           }
         />
-        <Route
-          path="/comunicacao"
-          element={
-            <SprintPlaceholderPage
-              title="Comunicação"
-              subtitle="Menos ruído. Mais alinhamento entre as equipes."
-              issueNumber={8}
-              desireCode="D03 / D12"
-              assignees={['@RodrigoFaustin0', '@Gabriel-Braga-dev']}
-              summary="Fóruns e canais segmentados (Geral avisos, Equipe operacional, Tarefas e Marketing) com controle de acesso por perfil e vínculo ativo."
-            />
-          }
-        />
+        <Route path="/comunicacao" element={<CommunicationPage />} />
         <Route path="/presencas" element={<AttendancePage />} />
         <Route path="/relatorios" element={<ReportsPage />} />
         <Route path="/relatorios/novo" element={<NewReportPage />} />
