@@ -10,8 +10,11 @@ import { AttendancePage } from './pages/AttendancePage';
 import { CalendarPage } from './pages/CalendarPage';
 import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
+import { NewReportPage } from './pages/NewReportPage';
 import { NewTaskPage } from './pages/NewTaskPage';
 import { PeoplePage } from './pages/PeoplePage';
+import { ReportDetailPage } from './pages/ReportDetailPage';
+import { ReportsPage } from './pages/ReportsPage';
 import { SprintPlaceholderPage } from './pages/SprintPlaceholderPage';
 import { VisitDetailsPage } from './pages/VisitDetailsPage';
 import { formatUserRoleLabel } from './utils/permissions';
@@ -236,19 +239,9 @@ function AppRoutes() {
           }
         />
         <Route path="/presencas" element={<AttendancePage />} />
-        <Route
-          path="/relatorios"
-          element={
-            <SprintPlaceholderPage
-              title="Relatórios"
-              subtitle="Diários da horta · Do planejado à prática."
-              issueNumber={7}
-              desireCode="D10"
-              assignees={['@Klyyyf', '@Gabriel-Braga-dev']}
-              summary="Registro de diários pós-visita por bolsistas e voluntários, com edição, rascunho, envio e exclusão com confirmação."
-            />
-          }
-        />
+        <Route path="/relatorios" element={<ReportsPage />} />
+        <Route path="/relatorios/novo" element={<NewReportPage />} />
+        <Route path="/relatorios/:reportId" element={<ReportDetailPage />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
