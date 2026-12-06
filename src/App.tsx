@@ -6,6 +6,7 @@ import { AppShell } from './components/layout/AppShell';
 import { StatusBadge } from './components/ui/StatusBadge';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { HortaProvider, useHorta } from './context/HortaContext';
+import { AttendancePage } from './pages/AttendancePage';
 import { CalendarPage } from './pages/CalendarPage';
 import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
@@ -234,19 +235,7 @@ function AppRoutes() {
             />
           }
         />
-        <Route
-          path="/presencas"
-          element={
-            <SprintPlaceholderPage
-              title="Presenças"
-              subtitle="Registros de participação e histórico acadêmico."
-              issueNumber={6}
-              desireCode="D08 / D11"
-              assignees={['@RodrigoFaustin0', '@Klyyyf']}
-              summary="Lista de chamada por evento (Presente, Ausente e Pendente) e consolidado de histórico de frequência para certificação."
-            />
-          }
-        />
+        <Route path="/presencas" element={<AttendancePage />} />
         <Route
           path="/relatorios"
           element={
