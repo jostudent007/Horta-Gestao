@@ -13,10 +13,10 @@ import { HomePage } from './pages/HomePage';
 import { LoginPage } from './pages/LoginPage';
 import { NewReportPage } from './pages/NewReportPage';
 import { NewTaskPage } from './pages/NewTaskPage';
+import { NewVisitorPage } from './pages/NewVisitorPage';
 import { PeoplePage } from './pages/PeoplePage';
 import { ReportDetailPage } from './pages/ReportDetailPage';
 import { ReportsPage } from './pages/ReportsPage';
-import { SprintPlaceholderPage } from './pages/SprintPlaceholderPage';
 import { VisitDetailsPage } from './pages/VisitDetailsPage';
 import { formatUserRoleLabel } from './utils/permissions';
 
@@ -191,21 +191,7 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
-      <Route
-        path="/visitante"
-        element={
-          <div className="app-shell px-4 py-6">
-            <SprintPlaceholderPage
-              title="Novo visitante"
-              subtitle="Seu primeiro contato com a horta"
-              issueNumber={9}
-              desireCode="D09"
-              assignees={['@paulo-junior360', '@jostudent007']}
-              summary="Formulário/questionário padrão de entrada para novos visitantes com validação de campos obrigatórios e aviso sobre menores de idade."
-            />
-          </div>
-        }
-      />
+      <Route path="/visitante" element={<NewVisitorPage mode="public" />} />
 
       <Route element={<ProtectedShell />}>
         <Route path="/" element={<HomePage />} />
@@ -213,19 +199,7 @@ function AppRoutes() {
         <Route path="/agenda/:eventId" element={<VisitDetailsPage />} />
         <Route path="/agenda/:eventId/nova-tarefa" element={<NewTaskPage />} />
         <Route path="/pessoas" element={<PeoplePage />} />
-        <Route
-          path="/pessoas/novo-visitante"
-          element={
-            <SprintPlaceholderPage
-              title="Novo visitante"
-              subtitle="Seu primeiro contato com a horta"
-              issueNumber={9}
-              desireCode="D09"
-              assignees={['@paulo-junior360', '@jostudent007']}
-              summary="Formulário/questionário padrão de entrada para novos visitantes com validação de campos obrigatórios e aviso sobre menores de idade."
-            />
-          }
-        />
+        <Route path="/pessoas/novo-visitante" element={<NewVisitorPage mode="internal" />} />
         <Route path="/comunicacao" element={<CommunicationPage />} />
         <Route path="/presencas" element={<AttendancePage />} />
         <Route path="/relatorios" element={<ReportsPage />} />
