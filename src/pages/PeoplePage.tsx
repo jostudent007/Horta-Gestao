@@ -105,7 +105,7 @@ export function PeoplePage() {
         </p>
       </div>
 
-      {/* Banner de revalidação semestral (D04) */}
+      {/* Banner de revalidação semestral */}
       {permissions.canRevalidateOthers && revalidateTotal > 0 ? (
         <section className="bg-warn-bg border border-warn-border rounded-2xl p-4 flex items-center justify-between gap-3">
           <div className="min-w-0">
@@ -215,7 +215,7 @@ export function PeoplePage() {
             <Lock className="w-3.5 h-3.5 text-ink-subtle shrink-0" aria-hidden="true" />
             <span>
               Apenas a <strong>Coordenação</strong> pode alterar papéis ou atribuir funções
-              acumuladas (D02).
+              acumuladas.
             </span>
           </div>
         )}

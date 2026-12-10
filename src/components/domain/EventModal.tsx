@@ -60,7 +60,7 @@ export function EventModal({ isOpen, editingEvent, onClose, onSave }: EventModal
     >
       <div>
         <p className="text-[10px] font-bold uppercase tracking-wider text-forest">
-          Horta Comunitária · D05
+          Horta Comunitária · UFRN
         </p>
         <h3 className="font-display text-lg font-extrabold text-ink mt-0.5">
           {editingEvent ? 'Editar evento' : 'Planejar evento'}

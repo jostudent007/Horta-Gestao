@@ -109,7 +109,7 @@ export function HomePage() {
         </button>
       </section>
 
-      {/* Destaque individualizado de tarefas (D07) quando o usuário logado tem tarefas atribuídas */}
+      {/* Destaque individualizado de tarefas quando o usuário logado tem tarefas atribuídas */}
       {myTasksCount > 0 && currentUser && (
         <button
           type="button"

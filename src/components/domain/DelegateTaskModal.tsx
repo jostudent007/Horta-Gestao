@@ -44,7 +44,7 @@ export function DelegateTaskModal({
     <BottomSheet isOpen={isOpen} onClose={onClose} ariaLabel="Delegar tarefa">
       <div>
         <p className="text-[10px] font-bold uppercase tracking-wider text-forest">
-          Técnico define · Bolsista delega · D06
+          Técnico define · Bolsista delega
         </p>
         <h3 className="font-display text-lg font-extrabold text-ink mt-0.5">Delegar tarefa</h3>
         <p className="text-xs text-ink-muted">

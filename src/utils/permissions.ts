@@ -97,7 +97,7 @@ export function getRoleCapabilitySummary(user: Person): string {
     return 'Delega tarefas aos voluntários, acompanha chamada e diários';
   }
   if (perms.isVolunteer && perms.needsRevalidation) {
-    return 'Vínculo pendente de revalidação semestral (D04) para canais internos';
+    return 'Vínculo pendente de revalidação semestral para canais internos';
   }
   if (perms.isVolunteer && perms.isMarketing) {
     return 'Executa tarefas, apoia divulgação/marketing, chamada e diários';

@@ -37,7 +37,7 @@ export function ReportsPage() {
         <div className="bg-cream border border-line rounded-2xl p-3.5 flex items-start gap-2.5">
           <Lock className="w-4 h-4 text-ink-subtle shrink-0 mt-0.5" aria-hidden="true" />
           <p className="text-xs text-ink-muted leading-relaxed">
-            Os diários pós-evento (D10) são preenchidos por <strong>Bolsistas</strong>,{' '}
+            Os diários pós-evento são preenchidos por <strong>Bolsistas</strong>,{' '}
             <strong>Voluntários</strong>, <strong>Técnico</strong> e <strong>Coordenação</strong>.
             Você pode consultar os registros abaixo em modo somente leitura.
           </p>

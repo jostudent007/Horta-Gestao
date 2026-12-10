@@ -96,7 +96,7 @@ export function NewVisitorPage({ mode = 'internal' }: NewVisitorPageProps) {
 
       <div>
         <span className="text-[10px] font-bold uppercase tracking-wider bg-sage text-forest px-2.5 py-0.5 rounded-full">
-          Novo visitante · D09
+          Novo visitante
         </span>
         <h1 className="font-display text-2xl font-extrabold text-ink mt-1.5">
           Seu primeiro contato com a horta

@@ -50,7 +50,7 @@ export function NewTaskPage() {
             Acesso restrito · Criação de tarefas
           </h1>
           <p className="text-xs text-ink-muted leading-relaxed">
-            Pela hierarquia da horta (D06), apenas a <strong>Coordenação</strong> ou quem exerce a
+            Pela hierarquia da horta, apenas a <strong>Coordenação</strong> ou quem exerce a
             função de <strong>Técnico</strong> pode cadastrar novas tarefas.
           </p>
           <button
