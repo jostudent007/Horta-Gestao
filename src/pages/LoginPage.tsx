@@ -155,7 +155,10 @@ export function LoginPage() {
           </div>
 
           {error && (
-            <div className="bg-danger-bg border border-danger-border rounded-xl p-3 text-xs text-danger-text font-medium">
+            <div
+              role="alert"
+              className="bg-danger-bg border border-danger-border rounded-xl p-3 text-xs text-danger-text font-medium"
+            >
               {error}
             </div>
           )}

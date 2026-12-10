@@ -47,6 +47,7 @@ export function NewVisitorPage({ mode = 'internal' }: NewVisitorPageProps) {
       name: name.trim(),
       email: email.trim(),
       universityLink,
+      firstEventId: selectedEventId || undefined,
       motivation: motivation.trim(),
     });
     setCreatedVisitor(created);

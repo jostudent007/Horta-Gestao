@@ -20,7 +20,10 @@ export function NewTaskPage() {
   );
 
   const defaultEventId =
-    data.events.find((e) => e.id === eventId)?.id ?? upcomingEvents[0]?.id ?? 'ev-24';
+    upcomingEvents.find((e) => e.id === eventId)?.id ??
+    upcomingEvents[0]?.id ??
+    data.events[0]?.id ??
+    'ev-24';
 
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
