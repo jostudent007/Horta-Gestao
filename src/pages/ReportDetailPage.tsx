@@ -98,7 +98,7 @@ export function ReportDetailPage() {
 
       <div>
         <p className="text-[11px] font-bold uppercase tracking-wider text-forest">
-          Relatório pós-evento · D10
+          Relatório pós-evento
         </p>
         <h1 className="font-display text-2xl font-extrabold text-ink mt-0.5">Diário da visita</h1>
         <p className="text-xs text-ink-muted mt-1">

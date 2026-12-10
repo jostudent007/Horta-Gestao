@@ -37,20 +37,36 @@ export function HomePage() {
     Math.max(communityPeople.filter((p) => p.roles.length > 1).length, 2),
   ).padStart(2, '0');
 
-  const upcomingEvents = useMemo(
-    () => data.events.filter((e) => ['ev-24', 'ev-27', 'ev-02-dez'].includes(e.id)),
+  const upcomingEvents = useMemo(() => {
+    const monthRank = { NOV: 0, DEZ: 1 } as const;
+    return data.events
+      .filter((e) => e.status !== 'Concluída')
+      .sort((a, b) => monthRank[a.month] - monthRank[b.month] || a.day - b.day)
+      .slice(0, 4);
+  }, [data.events]);
+
+  const scheduledCount = useMemo(
+    () => data.events.filter((e) => e.status !== 'Concluída').length,
     [data.events],
   );
 
-  const myTasksCount = useMemo(() => {
-    if (!currentUser) return 0;
+  const myOpenTasks = useMemo(() => {
+    if (!currentUser) return [];
     return data.tasks.filter(
       (t) =>
         t.status !== 'Concluída' &&
         (t.assigneePersonId === currentUser.id ||
           t.assignee.toLowerCase().startsWith(currentUser.name.toLowerCase())),
-    ).length;
+    );
   }, [currentUser, data.tasks]);
+
+  const myTasksCount = myOpenTasks.length;
+  const myTaskTargetEvent = useMemo(() => {
+    const targetId = myOpenTasks[0]?.eventId;
+    return (targetId ? data.events.find((e) => e.id === targetId) : null) ?? featured;
+  }, [myOpenTasks, data.events, featured]);
+
+  const latestGeneralNotice = data.messages.geral[0] ?? null;
 
   const handleConfirmRevalidation = () => {
     if (permissions.canRevalidateOthers) {
@@ -93,11 +109,11 @@ export function HomePage() {
         </button>
       </section>
 
-      {/* Destaque individualizado de tarefas (D07) quando o usuário logado tem tarefas atribuídas */}
+      {/* Destaque individualizado de tarefas quando o usuário logado tem tarefas atribuídas */}
       {myTasksCount > 0 && currentUser && (
         <button
           type="button"
-          onClick={() => navigate(`/agenda/${featured.id}`)}
+          onClick={() => navigate(`/agenda/${myTaskTargetEvent.id}`)}
           className="w-full bg-sage-soft border border-sage-border rounded-2xl p-3.5 flex items-center justify-between gap-3 text-left hover:bg-sage active:scale-[0.99] transition"
         >
           <div className="flex items-center gap-3 min-w-0">
@@ -110,7 +126,7 @@ export function HomePage() {
                 {myTasksCount === 1 ? 'tarefa atribuída' : 'tarefas atribuídas'}
               </p>
               <p className="text-[11px] text-ink-muted truncate">
-                Próxima visita ({featured.dateLabel}) · Toque para acompanhar
+                {myTaskTargetEvent.title} ({myTaskTargetEvent.dateLabel}) · Toque para acompanhar
               </p>
             </div>
           </div>
@@ -129,7 +145,9 @@ export function HomePage() {
             Atividades neste mês
           </p>
           <p className="font-display text-2xl font-extrabold text-ink mt-2">{novCount}</p>
-          <p className="text-[11px] text-forest font-medium mt-1">3 programadas</p>
+          <p className="text-[11px] text-forest font-medium mt-1">
+            {scheduledCount} {scheduledCount === 1 ? 'programada' : 'programadas'}
+          </p>
         </button>
 
         <button
@@ -224,7 +242,11 @@ export function HomePage() {
         <div className="bg-white border border-line rounded-2xl divide-y divide-line overflow-hidden">
           <button
             type="button"
-            onClick={() => setRevalModalOpen(true)}
+            onClick={() =>
+              permissions.canRevalidateOthers || permissions.needsRevalidation
+                ? setRevalModalOpen(true)
+                : navigate('/pessoas')
+            }
             className="w-full min-h-[60px] p-3.5 flex items-center gap-3 text-left hover:bg-cream/60 transition"
           >
             <span className="w-9 h-9 rounded-xl bg-warn-bg text-warn-text border border-warn-border font-display font-extrabold text-sm flex items-center justify-center shrink-0">
@@ -232,7 +254,13 @@ export function HomePage() {
             </span>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold text-ink">Vínculos aguardando revalidação</p>
-              <p className="text-xs text-ink-muted">Revisar permanência na equipe</p>
+              <p className="text-xs text-ink-muted">
+                {permissions.canRevalidateOthers
+                  ? 'Revisar permanência na equipe'
+                  : permissions.needsRevalidation
+                    ? 'Confirmar sua permanência no semestre'
+                    : 'Consultar situação dos vínculos'}
+              </p>
             </div>
             <span className="text-ink-subtle text-sm">→</span>
           </button>
@@ -290,13 +318,18 @@ export function HomePage() {
             <span className="text-[10px] font-bold uppercase tracking-wider bg-sage text-forest px-2.5 py-0.5 rounded-full">
               Aviso geral
             </span>
-            <span className="text-[11px] text-ink-muted">Coordenação · hoje, 09h</span>
+            <span className="text-[11px] text-ink-muted">
+              {latestGeneralNotice
+                ? `${latestGeneralNotice.author} · ${latestGeneralNotice.time}`
+                : 'Coordenação · hoje, 09h'}
+            </span>
           </div>
           <p className="font-semibold text-sm text-ink mt-2">
-            Organização das visitas de novembro
+            {latestGeneralNotice?.title ?? 'Organização das visitas de novembro'}
           </p>
           <p className="text-xs text-ink-muted mt-1 leading-relaxed">
-            Confira o calendário e confirme suas responsabilidades antes de cada atividade.
+            {latestGeneralNotice?.body ??
+              'Confira o calendário e confirme suas responsabilidades antes de cada atividade.'}
           </p>
         </button>
       </section>

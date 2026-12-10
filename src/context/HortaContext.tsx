@@ -45,6 +45,7 @@ export interface NewVisitorInput {
   name: string;
   email: string;
   universityLink: string;
+  firstEventId?: string;
   motivation?: string;
 }
 
@@ -238,6 +239,7 @@ export function HortaProvider({ children }: { children: ReactNode }) {
       roles: ['Visitante'],
       status: 'Ativo',
       universityLink: input.universityLink,
+      firstEventId: input.firstEventId,
       motivation: input.motivation?.trim(),
       attendanceCount: 1,
     };

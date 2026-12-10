@@ -21,7 +21,7 @@ export function RevalidationModal({
     <BottomSheet isOpen={isOpen} onClose={onClose} ariaLabel="Revalidação semestral">
       <div>
         <p className="text-[10px] font-bold uppercase tracking-wider text-forest">
-          Comunidade ativa · D04
+          Comunidade ativa
         </p>
         <h3 className="font-display text-lg font-extrabold text-ink mt-0.5">
           Revalidação semestral
