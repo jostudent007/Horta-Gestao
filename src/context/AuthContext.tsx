@@ -58,7 +58,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return {
           ok: false,
           error:
-            'E-mail não encontrado na base de demonstração. Use um dos perfis rápidos abaixo.',
+            'E-mail não encontrado na base de demonstração. Use um dos perfis rápidos acima.',
         };
       }
 

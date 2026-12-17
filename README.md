@@ -19,6 +19,20 @@ Este sistema busca:
 
 ---
 
+## 📸 Capturas de Tela (Mobile-First)
+
+Visualização das principais telas da aplicação em viewport mobile (`375×812`):
+
+| Login e Perfis Demo | Visão Geral | Calendário (Mês/Semestre) | Detalhes da Visita e Tarefas |
+| :---: | :---: | :---: | :---: |
+| <img src="./docs/screenshots/01-login.png" alt="Tela de Login e Perfis Demo" width="200" /> | <img src="./docs/screenshots/02-visao-geral.png" alt="Visão Geral da Horta" width="200" /> | <img src="./docs/screenshots/03-calendario.png" alt="Calendário Mensal e Semestral" width="200" /> | <img src="./docs/screenshots/04-visita-tarefas.png" alt="Detalhes da Visita e Destaque Sua Tarefa" width="200" /> |
+
+| Gestão de Pessoas e Papéis | Comunicação por Canais | Presenças e Certificação | Relatórios (Diários) |
+| :---: | :---: | :---: | :---: |
+| <img src="./docs/screenshots/05-pessoas.png" alt="Gestão de Pessoas e Revalidação Semestral" width="200" /> | <img src="./docs/screenshots/06-comunicacao.png" alt="Canais Segmentados de Comunicação" width="200" /> | <img src="./docs/screenshots/07-presencas.png" alt="Chamada por Evento e Histórico" width="200" /> | <img src="./docs/screenshots/08-relatorios.png" alt="Diários Pós-Visita" width="200" /> |
+
+---
+
 ## 🚀 Tecnologias Utilizadas
 
 - **React 19** + **TypeScript**

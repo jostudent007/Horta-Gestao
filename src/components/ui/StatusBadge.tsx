@@ -8,7 +8,7 @@ export function StatusBadge({ status, className = '' }: StatusBadgeProps) {
 
   let tone = 'bg-stone-100 text-ink-muted';
 
-  if (['Programada', 'Ativo', 'Presente', 'Enviado', 'Concluída'].includes(clean)) {
+  if (['Programada', 'Ativo', 'Vínculo ativo', 'Presente', 'Enviado', 'Concluída'].includes(clean)) {
     tone = 'bg-sage text-forest';
   } else if (
     ['Em andamento', 'Em organização', 'Rascunho', 'Pendente', 'A revalidar'].includes(clean)

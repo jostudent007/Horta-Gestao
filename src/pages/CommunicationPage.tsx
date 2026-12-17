@@ -36,7 +36,7 @@ const CHANNELS: ChannelMeta[] = [
   {
     id: 'marketing',
     label: 'Marketing',
-    subtitle: 'Marketing e divulgação (D12)',
+    subtitle: 'Marketing e divulgação',
     restricted: true,
   },
 ];
@@ -143,7 +143,7 @@ export function CommunicationPage() {
         </span>
       </div>
 
-      {/* Verificação de permissão (D03 / D04) */}
+      {/* Verificação de permissão e revalidação */}
       {!canReadChannel ? (
         permissions.isOperationalTeam && permissions.needsRevalidation ? (
           <section className="bg-warn-bg border border-warn-border rounded-[20px] p-5 text-center space-y-3">
@@ -152,7 +152,7 @@ export function CommunicationPage() {
             </div>
             <div>
               <h2 className="font-display font-bold text-base text-warn-text">
-                Revalidação semestral pendente (D04)
+                Revalidação semestral pendente
               </h2>
               <p className="text-xs text-warn-text/90 mt-1 leading-relaxed">
                 Para evitar ruído de ex-integrantes, confirme sua permanência em{' '}
@@ -179,7 +179,7 @@ export function CommunicationPage() {
               </h2>
               <p className="text-xs text-ink-muted mt-1 leading-relaxed">
                 O canal <strong>{channelMeta.label}</strong> é dedicado ao alinhamento interno de{' '}
-                <strong>Coordenação, Técnico, Bolsistas e Voluntários</strong> (D03). Acompanhe os
+                <strong>Coordenação, Técnico, Bolsistas e Voluntários</strong>. Acompanhe os
                 comunicados públicos em <strong>Geral avisos</strong>.
               </p>
             </div>
@@ -268,7 +268,7 @@ export function CommunicationPage() {
               <Lock className="w-4 h-4 text-ink-subtle shrink-0" aria-hidden="true" />
               <span>
                 Canal informativo moderado pela <strong>Coordenação</strong> para manter os avisos
-                gerais sem ruído (D03).
+                gerais sem ruído.
               </span>
             </div>
           )}

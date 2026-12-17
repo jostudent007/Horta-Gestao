@@ -20,7 +20,10 @@ export function NewTaskPage() {
   );
 
   const defaultEventId =
-    data.events.find((e) => e.id === eventId)?.id ?? upcomingEvents[0]?.id ?? 'ev-24';
+    upcomingEvents.find((e) => e.id === eventId)?.id ??
+    upcomingEvents[0]?.id ??
+    data.events[0]?.id ??
+    'ev-24';
 
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -47,7 +50,7 @@ export function NewTaskPage() {
             Acesso restrito · Criação de tarefas
           </h1>
           <p className="text-xs text-ink-muted leading-relaxed">
-            Pela hierarquia da horta (D06), apenas a <strong>Coordenação</strong> ou quem exerce a
+            Pela hierarquia da horta, apenas a <strong>Coordenação</strong> ou quem exerce a
             função de <strong>Técnico</strong> pode cadastrar novas tarefas.
           </p>
           <button

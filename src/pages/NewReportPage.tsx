@@ -56,7 +56,7 @@ export function NewReportPage() {
           </h1>
           <p className="text-xs text-ink-muted leading-relaxed">
             Apenas integrantes da equipe operacional (Coordenação, Técnico, Bolsistas e Voluntários)
-            podem registrar novos diários pós-visita (D10).
+            podem registrar novos diários pós-visita.
           </p>
           <button
             type="button"

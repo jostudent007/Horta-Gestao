@@ -175,7 +175,7 @@ export function VisitDetailsPage() {
         </button>
       </div>
 
-      {/* Cabeçalho e ações da lista de tarefas (D06 / D07) */}
+      {/* Cabeçalho e ações da lista de tarefas */}
       <div className="space-y-2.5">
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-display font-bold text-base text-ink">
@@ -235,7 +235,7 @@ export function VisitDetailsPage() {
 
         {!permissions.canDelegateTasks && !permissions.canCreateTasks && (
           <div className="bg-cream border border-line rounded-xl px-3.5 py-2.5 text-[11px] text-ink-muted">
-            Fluxo D06: <strong>Técnico</strong> define demandas → <strong>Bolsista</strong> delega
+            Fluxo da equipe: <strong>Técnico</strong> define demandas → <strong>Bolsista</strong> delega
             → <strong>Voluntário</strong> executa.
           </div>
         )}
@@ -336,7 +336,7 @@ export function VisitDetailsPage() {
       >
         <div>
           <p className="text-[10px] font-bold uppercase tracking-wider text-forest">
-            Marketing e comunicação · D12
+            Marketing e comunicação
           </p>
           <h3 className="font-display text-lg font-extrabold text-ink mt-0.5">
             Prévia da divulgação

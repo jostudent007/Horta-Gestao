@@ -105,8 +105,8 @@ export function PeoplePage() {
         </p>
       </div>
 
-      {/* Banner de revalidação semestral (D04) */}
-      {revalidateTotal > 0 ? (
+      {/* Banner de revalidação semestral */}
+      {permissions.canRevalidateOthers && revalidateTotal > 0 ? (
         <section className="bg-warn-bg border border-warn-border rounded-2xl p-4 flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="text-sm font-bold text-warn-text">
@@ -124,11 +124,31 @@ export function PeoplePage() {
             Revisar vínculos
           </button>
         </section>
+      ) : permissions.needsRevalidation ? (
+        <section className="bg-warn-bg border border-warn-border rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-sm font-bold text-warn-text">
+              Seu vínculo {data.semester} aguarda confirmação
+            </p>
+            <p className="text-xs text-warn-text/85 mt-0.5">
+              Confirme sua permanência para liberar acesso aos canais internos.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setRevalModalOpen(true)}
+            className="shrink-0 min-h-[40px] px-3 rounded-xl bg-warn-text text-white text-xs font-semibold active:scale-95 transition"
+          >
+            Confirmar
+          </button>
+        </section>
       ) : (
         <section className="bg-sage-soft border border-sage-border rounded-2xl p-3.5 flex items-center gap-2.5">
           <CheckCircle2 className="w-4 h-4 text-forest shrink-0" aria-hidden="true" />
           <p className="text-xs font-semibold text-forest">
-            Todos os vínculos da equipe estão revalidados para {data.semester}.
+            {permissions.canRevalidateOthers
+              ? `Todos os vínculos da equipe estão revalidados para ${data.semester}.`
+              : `Seu vínculo está ativo e validado para ${data.semester}.`}
           </p>
         </section>
       )}
@@ -169,14 +189,16 @@ export function PeoplePage() {
           })}
         </div>
 
-        <button
-          type="button"
-          onClick={() => navigate('/pessoas/novo-visitante')}
-          className="w-full min-h-[44px] rounded-xl bg-forest text-white text-xs font-semibold hover:bg-forest-dark active:scale-[0.99] transition shadow-xs flex items-center justify-center gap-1.5"
-        >
-          <UserPlus className="w-4 h-4" aria-hidden="true" />
-          <span>Adicionar pessoa</span>
-        </button>
+        {permissions.isOperationalTeam && (
+          <button
+            type="button"
+            onClick={() => navigate('/pessoas/novo-visitante')}
+            className="w-full min-h-[44px] rounded-xl bg-forest text-white text-xs font-semibold hover:bg-forest-dark active:scale-[0.99] transition shadow-xs flex items-center justify-center gap-1.5"
+          >
+            <UserPlus className="w-4 h-4" aria-hidden="true" />
+            <span>Adicionar pessoa</span>
+          </button>
+        )}
       </div>
 
       {/* Lista de pessoas */}
@@ -193,7 +215,7 @@ export function PeoplePage() {
             <Lock className="w-3.5 h-3.5 text-ink-subtle shrink-0" aria-hidden="true" />
             <span>
               Apenas a <strong>Coordenação</strong> pode alterar papéis ou atribuir funções
-              acumuladas (D02).
+              acumuladas.
             </span>
           </div>
         )}

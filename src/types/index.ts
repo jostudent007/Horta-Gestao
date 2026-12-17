@@ -18,6 +18,7 @@ export interface Person {
   email: string;
   subgrupo?: 'Marketing';
   universityLink?: string;
+  firstEventId?: string;
   motivation?: string;
   attendanceCount?: number;
   isSystemCoordinator?: boolean;

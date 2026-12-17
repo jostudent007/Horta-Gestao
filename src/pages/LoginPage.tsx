@@ -155,7 +155,10 @@ export function LoginPage() {
           </div>
 
           {error && (
-            <div className="bg-danger-bg border border-danger-border rounded-xl p-3 text-xs text-danger-text font-medium">
+            <div
+              role="alert"
+              className="bg-danger-bg border border-danger-border rounded-xl p-3 text-xs text-danger-text font-medium"
+            >
               {error}
             </div>
           )}
@@ -169,7 +172,7 @@ export function LoginPage() {
         </form>
       </section>
 
-      {/* Link para fluxo de Novo Visitante (Sprint 2 - Issue #9) */}
+      {/* Link para fluxo de Novo Visitante */}
       <button
         type="button"
         onClick={() => navigate('/visitante')}
@@ -180,7 +183,7 @@ export function LoginPage() {
           <div>
             <p className="text-xs font-bold text-forest">Primeira visita à horta?</p>
             <p className="text-[11px] text-ink-muted">
-              Preencha o questionário de entrada (Visitante · D09)
+              Preencha o questionário de entrada de visitante
             </p>
           </div>
         </div>

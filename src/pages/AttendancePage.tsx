@@ -6,6 +6,7 @@ import { StatusBadge } from '../components/ui/StatusBadge';
 import { useAuth } from '../context/AuthContext';
 import { useHorta } from '../context/HortaContext';
 import type { AttendanceRecord, AttendanceStatus } from '../types';
+import { formatUserRoleLabel } from '../utils/permissions';
 
 const STATUS_OPTIONS: {
   value: AttendanceStatus;
@@ -75,9 +76,13 @@ export function AttendancePage() {
   const visibleAttendance = useMemo(() => {
     if (permissions.canRecordAttendance) return data.attendance;
     if (!currentUser) return [];
-    const own = data.attendance.filter((a) => a.personId === currentUser.id);
-    return own.length > 0 ? own : data.attendance;
+    return data.attendance.filter((a) => a.personId === currentUser.id);
   }, [data.attendance, permissions.canRecordAttendance, currentUser]);
+
+  const resolveRoleLabel = (item: AttendanceRecord): string => {
+    const person = data.people.find((p) => p.id === item.personId);
+    return person ? formatUserRoleLabel(person) : item.role;
+  };
 
   const handleSelectStatus = (status: AttendanceStatus) => {
     if (!editingRecord) return;
@@ -119,16 +124,19 @@ export function AttendancePage() {
         <button
           type="button"
           onClick={() => setHistoryOpen(true)}
-          className="w-full min-h-[44px] px-3.5 rounded-xl bg-sage-soft border border-sage-border text-xs font-semibold text-forest flex items-center justify-between gap-2 hover:bg-sage active:scale-[0.99] transition"
+          className="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl bg-sage-soft border border-sage-border text-xs font-semibold text-forest flex items-center justify-between gap-2 hover:bg-sage active:scale-[0.99] transition"
         >
-          <span className="flex items-center gap-1.5">
+          <span className="flex items-center gap-2.5 min-w-0 text-left">
             <Award className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Histórico e certificação</span>
+            <span className="min-w-0 leading-tight">
+              <span className="block font-semibold text-forest">Histórico e certificação</span>
+              <span className="block text-[11px] font-medium text-ink-muted truncate mt-0.5">
+                {historyPerson?.name} · {String(historyAttendanceCount).padStart(2, '0')}{' '}
+                {historyAttendanceCount === 1 ? 'presença' : 'presenças'}
+              </span>
+            </span>
           </span>
-          <span className="truncate">
-            {historyPerson?.name} ({String(historyAttendanceCount).padStart(2, '0')}{' '}
-            {historyAttendanceCount === 1 ? 'presença' : 'presenças'}) →
-          </span>
+          <span className="shrink-0 font-bold text-forest">→</span>
         </button>
       </section>
 
@@ -169,7 +177,7 @@ export function AttendancePage() {
           <div className="text-xs text-ink-muted leading-relaxed">
             <p className="font-semibold text-ink">Consulta individual de frequência</p>
             <p className="mt-0.5">
-              O lançamento de chamada (D08) é feito pela equipe operacional (Voluntários, Bolsistas,
+              O lançamento de chamada é feito pela equipe operacional (Voluntários, Bolsistas,
               Técnico ou Coordenação).
             </p>
           </div>
@@ -178,29 +186,41 @@ export function AttendancePage() {
 
       {/* Lista de chamada */}
       <section className="space-y-2">
-        {visibleAttendance.map((item) => (
-          <div
-            key={item.id}
-            className="bg-white border border-line rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-2xs"
-          >
-            <div className="min-w-0">
-              <p className="font-semibold text-sm text-ink truncate">{item.name}</p>
-              <p className="text-xs text-ink-muted truncate">{item.role}</p>
-            </div>
-
-            {permissions.canRecordAttendance ? (
-              <button
-                type="button"
-                onClick={() => setEditingRecord(item)}
-                className="shrink-0 min-h-[36px] flex items-center active:scale-95 transition"
-              >
-                <StatusBadge status={`${item.status} ▾`} />
-              </button>
-            ) : (
-              <StatusBadge status={item.status} />
-            )}
+        {visibleAttendance.length === 0 ? (
+          <div className="bg-white border border-line rounded-2xl p-5 text-center space-y-1.5 shadow-2xs">
+            <p className="text-sm font-semibold text-ink">
+              Nenhum registro nesta chamada concluída
+            </p>
+            <p className="text-xs text-ink-muted leading-relaxed">
+              Sua frequência acumulada no semestre pode ser consultada acima em{' '}
+              <strong>Histórico e certificação</strong>.
+            </p>
           </div>
-        ))}
+        ) : (
+          visibleAttendance.map((item) => (
+            <div
+              key={item.id}
+              className="bg-white border border-line rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-2xs"
+            >
+              <div className="min-w-0">
+                <p className="font-semibold text-sm text-ink truncate">{item.name}</p>
+                <p className="text-xs text-ink-muted truncate">{resolveRoleLabel(item)}</p>
+              </div>
+
+              {permissions.canRecordAttendance ? (
+                <button
+                  type="button"
+                  onClick={() => setEditingRecord(item)}
+                  className="shrink-0 min-h-[36px] flex items-center active:scale-95 transition"
+                >
+                  <StatusBadge status={`${item.status} ▾`} />
+                </button>
+              ) : (
+                <StatusBadge status={item.status} />
+              )}
+            </div>
+          ))
+        )}
       </section>
 
       {/* Bottom Sheet: Registrar presença */}
@@ -213,13 +233,13 @@ export function AttendancePage() {
           <>
             <div>
               <p className="text-[10px] font-bold uppercase tracking-wider text-forest">
-                Visita prática · 17/11/2026 · D08
+                Visita prática · 17/11/2026
               </p>
               <h3 className="font-display text-lg font-extrabold text-ink mt-0.5">
                 Registrar presença
               </h3>
               <p className="text-xs text-ink-muted mt-0.5">
-                {editingRecord.name} · {editingRecord.role}
+                {editingRecord.name} · {resolveRoleLabel(editingRecord)}
               </p>
             </div>
 
@@ -248,7 +268,7 @@ export function AttendancePage() {
         )}
       </BottomSheet>
 
-      {/* Bottom Sheet: Histórico e certificação (D11) */}
+      {/* Bottom Sheet: Histórico e certificação */}
       <BottomSheet
         isOpen={historyOpen}
         onClose={() => setHistoryOpen(false)}
@@ -256,7 +276,7 @@ export function AttendancePage() {
       >
         <div>
           <p className="text-[10px] font-bold uppercase tracking-wider text-forest">
-            Horta Comunitária · D11
+            Horta Comunitária · UFRN
           </p>
           <h3 className="font-display text-lg font-extrabold text-ink mt-0.5">
             Histórico e certificação
@@ -308,7 +328,7 @@ export function AttendancePage() {
         <p className="text-xs text-ink-muted leading-relaxed">
           <strong>Critérios de certificação:</strong> a definir pela Coordenação. A evolução de
           Visitante para Participante e a emissão de certificados (ex.: SIGAA) não são automáticas
-          nesta proposta.
+          nesta versão.
         </p>
 
         <div className="grid grid-cols-2 gap-2.5">

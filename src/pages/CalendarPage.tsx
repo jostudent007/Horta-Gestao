@@ -54,8 +54,12 @@ export function CalendarPage() {
       showToast('Evento atualizado no calendário.');
     } else {
       const created = addEvent(input);
-      setSelectedDay(created.day);
-      setMode('mes');
+      if (created.month === 'DEZ') {
+        setMode('semestre');
+      } else {
+        setSelectedDay(created.day);
+        setMode('mes');
+      }
       showToast('Novo evento adicionado ao calendário.');
     }
   };
@@ -262,7 +266,7 @@ export function CalendarPage() {
                 Visão semestral · {data.semester}
               </h2>
               <span className="text-[11px] font-semibold bg-sage text-forest px-2.5 py-0.5 rounded-full">
-                {data.events.length + 2} atividades
+                {data.events.length} atividades
               </span>
             </div>
             <p className="text-xs text-ink-muted">
@@ -287,8 +291,12 @@ export function CalendarPage() {
                 <p className="text-xs font-bold uppercase tracking-wider text-ink-muted">
                   Dezembro
                 </p>
-                <p className="font-display text-2xl font-extrabold text-ink mt-1">3</p>
-                <p className="text-xs text-ink-muted mt-0.5">atividades previstas</p>
+                <p className="font-display text-2xl font-extrabold text-ink mt-1">
+                  {dezEvents.length}
+                </p>
+                <p className="text-xs text-ink-muted mt-0.5">
+                  {dezEvents.length === 1 ? 'atividade prevista' : 'atividades previstas'}
+                </p>
               </div>
             </div>
           </div>

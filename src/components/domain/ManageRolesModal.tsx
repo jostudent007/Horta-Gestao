@@ -58,7 +58,7 @@ export function ManageRolesModal({
     >
       <div>
         <p className="text-[10px] font-bold uppercase tracking-wider text-forest">
-          Ação da Coordenação · D02
+          Ação da Coordenação
         </p>
         <h3 className="font-display text-lg font-extrabold text-ink mt-0.5">
           Gerenciar papéis · {person.name}
